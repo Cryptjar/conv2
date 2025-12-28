@@ -390,17 +390,19 @@ macro_rules! num_conv_float2int {
 }
 
 mod lang_ints {
-    num_conv! { i8=>  w i16, w i32, w i64, w+u8, w+u16, w+u32, w+u64, w isize, w+usize }
-    num_conv! { i16=> n i8, w i32, w i64, n+u8, w+u16, w+u32, w+u64, w isize, w+usize }
-    num_conv! { i32=> n i8, n i16, w i64, n+u8, n+u16, w+u32, w+u64 }
-    num_conv! { i64=> n i8, n i16, n i32, n+u8, n+u16, n+u32, w+u64 }
+    num_conv! { i8=>   w i16, w i32, w i64, w i128, w+u8, w+u16, w+u32, w+u64, w+u128, w isize, w+usize }
+    num_conv! { i16=>  n i8,  w i32, w i64, w i128, n+u8, w+u16, w+u32, w+u64, w+u128, w isize, w+usize }
+    num_conv! { i32=>  n i8,  n i16, w i64, w i128, n+u8, n+u16, w+u32, w+u64, w+u128 }
+    num_conv! { i64=>  n i8,  n i16, n i32, w i128, n+u8, n+u16, n+u32, w+u64, w+u128 }
+    num_conv! { i128=> n i8,  n i16, n i32, n i64,  n+u8, n+u16, n+u32, n+u64, w+u128 }
     num_conv! { i32=> #[32] e isize, #[64] w isize, w+usize }
     num_conv! { i64=> #[32] n isize, #[64] e isize, #[32] n+usize, #[64] w+usize }
 
-    num_conv! { u8=> n-i8, w i16, w i32, w i64, w u16, w u32, w u64, w isize, w usize }
-    num_conv! { u16=> n-i8, n-i16, w i32, w i64, n-u8, w u32, w u64, w isize, w usize }
-    num_conv! { u32=> n-i8, n-i16, n-i32, w i64, n-u8, n-u16, w u64 }
-    num_conv! { u64=> n-i8, n-i16, n-i32, n-i64, n-u8, n-u16, n-u32 }
+    num_conv! { u8=>   n-i8, w i16, w i32, w i64, w i128, w u16, w u32, w u64, w u128, w isize, w usize }
+    num_conv! { u16=>  n-i8, n-i16, w i32, w i64, w i128, n-u8,  w u32, w u64, w u128, w isize, w usize }
+    num_conv! { u32=>  n-i8, n-i16, n-i32, w i64, w i128, n-u8,  n-u16, w u64, w u128 }
+    num_conv! { u64=>  n-i8, n-i16, n-i32, n-i64, w i128, n-u8,  n-u16, n-u32, w u128 }
+    num_conv! { u128=> n-i8, n-i16, n-i32, n-i64, n-i128, n-u8,  n-u16, n-u32, n-u64 }
     num_conv! { u32=> #[32] n-isize, #[64] w isize, #[32] e usize, #[64] w usize }
     num_conv! { u64=> n-isize, #[32] n-usize, #[64] e usize }
 
